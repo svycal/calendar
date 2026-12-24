@@ -527,14 +527,15 @@ export function DayGridView({
     <div
       ref={rootRef}
       className={cn(cls('root'), className)}
+      role="region"
+      aria-roledescription="calendar"
+      aria-label={gridAriaLabel}
+      tabIndex={0}
       style={swipe.rootStyle}
     >
       <div
         ref={gridRef}
         className={cls('grid')}
-        role="region"
-        aria-roledescription="calendar"
-        aria-label={gridAriaLabel}
         style={{
           display: 'grid',
           gridTemplateColumns: `max-content repeat(${dates.length}, minmax(${columnMinWidth}px, 1fr))`,
