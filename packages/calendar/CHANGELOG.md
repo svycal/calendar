@@ -1,5 +1,13 @@
 # @savvycal/calendar
 
+## 0.18.1
+
+### Patch Changes
+
+- [#49](https://github.com/svycal/calendar/pull/49) [`c90d886`](https://github.com/svycal/calendar/commit/c90d886346f4ade68025c90197427c4a078abd1a) Thanks [@derrickreimer](https://github.com/derrickreimer)! - Remove the ARIA `columnheader` role from day, resource, and month headers. The calendar uses a named region, so its headers don't have the table rows that this role requires. Header text and interactive controls remain accessible.
+
+  Make the named scroll container keyboard focusable even when there are no events or interactive headers.
+
 ## 0.18.0
 
 ### Minor Changes
