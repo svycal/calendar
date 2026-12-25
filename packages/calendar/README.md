@@ -851,7 +851,6 @@ export type {
 The calendar includes built-in ARIA support for screen readers:
 
 - **Grid region** — The grid container has `role="region"` with `aria-roledescription="calendar"` and a descriptive `aria-label` (e.g. "Schedule for Monday, February 9, 2026").
-- **Column headers** — Each resource header has `role="columnheader"`.
 - **Event labels** — Interactive events include an `aria-label` with the event title, time range, client name, and status (if canceled or tentative). All-day events are labeled with the title and "all day".
 - **Live region announcements** — A visually-hidden `aria-live="polite"` region announces state changes:
   - Selecting an event: `"Selected: Meeting, 2 pm to 3 pm, Jane Doe"`

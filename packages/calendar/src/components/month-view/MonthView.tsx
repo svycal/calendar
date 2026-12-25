@@ -394,14 +394,15 @@ export function MonthView({
     <div
       ref={rootRef}
       className={cn(cls('root'), className)}
+      role="region"
+      aria-roledescription="calendar"
+      aria-label={gridAriaLabel}
+      tabIndex={0}
       style={swipe.rootStyle}
     >
       <div
         ref={gridRef}
         className={cls('grid')}
-        role="region"
-        aria-roledescription="calendar"
-        aria-label={gridAriaLabel}
         style={{
           display: 'grid',
           gridTemplateColumns: `repeat(${DAYS_PER_WEEK}, minmax(0, 1fr))`,
@@ -413,7 +414,6 @@ export function MonthView({
         {weeks[0].map((date, i) => (
           <div
             key={date.dayOfWeek}
-            role="columnheader"
             className={cls('headerCell')}
             style={{
               gridRow: 1,

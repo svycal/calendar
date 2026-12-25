@@ -25,7 +25,6 @@ export const DayHeader = memo(function DayHeader({
 }: DayHeaderProps) {
   return (
     <div
-      role="columnheader"
       className={cls('headerCell')}
       style={{ gridRow: 1, gridColumn: column }}
     >

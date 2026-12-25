@@ -400,11 +400,18 @@ describe('DayGridView hiddenDates', () => {
         endDate: thursday,
         allDay: true,
       },
-      classNames: { selectionHighlight: 'test-selection' },
+      classNames: {
+        selectionHighlight: 'test-selection',
+        headerCell: 'test-header',
+      },
     });
 
+    expect(container.querySelector('[role="columnheader"]')).toBeNull();
+    expect(
+      container.querySelector('[role="region"]')?.getAttribute('tabindex')
+    ).toBe('0');
     const headers = [
-      ...container.querySelectorAll<HTMLElement>('[role="columnheader"]'),
+      ...container.querySelectorAll<HTMLElement>('.test-header'),
     ];
     expect(headers.map((h) => h.textContent)).toEqual([
       'Mon2',
@@ -1146,15 +1153,16 @@ describe('DayGridView swipe navigation', () => {
 
   it('turns the page for a swipe past a third of the width, and shows the new range in place', () => {
     const onSwipe = vi.fn();
-    const { container, grid, rerender } = renderSwipeable({ onSwipe });
+    const { container, grid, rerender } = renderSwipeable({
+      onSwipe,
+      classNames: { headerCell: 'test-header' },
+    });
 
     const moves = touchDrag(grid, swipeLeft);
     expect(moves.every((move) => move.defaultPrevented)).toBe(true);
     expect(onSwipe).toHaveBeenCalledExactlyOnceWith('next');
     expect(grid.style.translate).not.toBe('');
-    expect(
-      container.querySelector('[inert] [role="columnheader"]')
-    ).not.toBeNull();
+    expect(container.querySelector('[inert] .test-header')).not.toBeNull();
 
     rerender({ activeRange: nextRange });
     expect(grid.style.translate).toBe('');
