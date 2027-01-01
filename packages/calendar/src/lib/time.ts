@@ -73,8 +73,17 @@ export function getMinuteRange(
       ? 0
       : start.hour * 60 + start.minute;
 
-  const endMin =
+  let endMin =
     Temporal.PlainDate.compare(endDate, viewDate) > 0 ? 1440 : endMinutes;
+
+  // When clocks go back during the range, its end can read earlier than its
+  // start (1:45 to 1:15). End it at the clock change so it still shows.
+  if (endMin <= startMin && end.offsetNanoseconds < start.offsetNanoseconds) {
+    const clockChange = start.getTimeZoneTransition('next');
+    if (clockChange) {
+      endMin = startMin + start.until(clockChange).total('minutes');
+    }
+  }
 
   if (endMin <= startMin) return null;
 
